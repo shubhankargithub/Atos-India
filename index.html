@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubhankar Chavan - Cyber Defense Analyst Application | Atos India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --atos-blue: #004B99;
+            --atos-blue-light: #0066CC;
+            --atos-blue-dark: #003366;
+            --atos-grey: #666666;
+            --atos-light-grey: #F5F5F5;
+            --atos-white: #FFFFFF;
+            --accent-cyan: #00A8E8;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow-sm: 0 1px 3px rgba(0, 75, 153, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 75, 153, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 75, 153, 0.16);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9FAFB 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--atos-blue);
+            color: var(--atos-white);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 85px;
+            height: 85px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 32px;
+            color: var(--atos-white);
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .header-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-text h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0.2rem 0;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item strong {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        .meta-item span {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--atos-blue-light) 0%, var(--atos-blue) 100%);
+            color: var(--atos-white);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 168, 232, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 168, 232, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    rgba(255, 255, 255, 0.02) 4px
+                );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-cyan);
+            color: var(--atos-blue);
+            padding: 0.95rem 2.2rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 168, 232, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 168, 232, 0.4);
+            background: #00B8F8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 3.5rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 2px solid var(--atos-blue);
+        }
+
+        .section-header h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.9rem;
+            color: var(--atos-blue);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-icon {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 168, 232, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(0, 168, 232, 0); }
+        }
+
+        /* Letter Content */
+        .letter-content {
+            background: var(--atos-white);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: var(--shadow-lg);
+            line-height: 1.8;
+            border-left: 4px solid var(--atos-blue);
+        }
+
+        .salutation {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            color: var(--atos-blue);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-align: justify;
+            font-size: 0.98rem;
+        }
+
+        .letter-content strong {
+            color: var(--atos-blue);
+            font-weight: 700;
+        }
+
+        .letter-content ul {
+            margin: 1.5rem 0 1.5rem 2rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .letter-content li {
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .letter-content li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--atos-blue);
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 0;
+        }
+
+        .skill-card {
+            background: var(--atos-white);
+            padding: 2.5rem 2rem;
+            border-radius: 4px;
+            border: 1px solid #E5E5E5;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--atos-blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(0, 75, 153, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .skill-card:hover {
+            border-color: var(--atos-blue);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--atos-blue), var(--atos-blue-light));
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 1.2rem;
+            color: var(--atos-white);
+            box-shadow: 0 2px 8px rgba(0, 75, 153, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            color: var(--atos-blue);
+            margin-bottom: 0.7rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card p {
+            font-size: 0.94rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Commitment Section */
+        .commitment-box {
+            background: linear-gradient(135deg, var(--atos-blue) 0%, var(--atos-blue-light) 100%);
+            color: var(--atos-white);
+            padding: 3.5rem 3rem;
+            border-radius: 4px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .commitment-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .commitment-box h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .commitment-box p {
+            font-size: 1.02rem;
+            color: rgba(255, 255, 255, 0.95);
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .commitment-accent {
+            color: var(--accent-cyan);
+            font-weight: 800;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--atos-white);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: var(--shadow-lg);
+            border-top: 4px solid var(--atos-blue);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            background: var(--atos-light-grey);
+            border-left: 3px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: #F0F5FF;
+            transform: translateX(6px);
+            border-left-color: var(--atos-blue);
+        }
+
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, var(--atos-blue), var(--atos-blue-light));
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--atos-white);
+            font-size: 19px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 75, 153, 0.15);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-info a {
+            color: var(--atos-blue);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: block;
+            word-break: break-all;
+            font-size: 0.94rem;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-cyan);
+            text-decoration: underline;
+        }
+
+        /* Closing Statement */
+        .closing-statement {
+            background: linear-gradient(135deg, var(--atos-blue) 0%, var(--atos-blue-light) 100%);
+            color: var(--atos-white);
+            padding: 4rem 3rem;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 4rem;
+            box-shadow: 0 12px 32px rgba(0, 75, 153, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing-statement::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .closing-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.5;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .closing-text .company-name {
+            display: inline-block;
+            color: var(--accent-cyan);
+            font-weight: 800;
+        }
+
+        .closing-text .domain {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--atos-white);
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 5rem;
+            font-size: 0.85rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--atos-blue), transparent);
+            margin: 3.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .letter-content {
+                padding: 2rem;
+            }
+
+            .letter-content p {
+                text-align: left;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .closing-text {
+                font-size: 1.4rem;
+            }
+
+            .section-header h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                width: 65px;
+                height: 65px;
+                font-size: 24px;
+            }
+
+            .header-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+                margin: 2rem auto;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .closing-text {
+                font-size: 1.1rem;
+            }
+
+            .section-header h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">A</div>
+            </div>
+            <div class="header-text">
+                <h1>ATOS</h1>
+                <p>Become Essential | Digital Transformation & Cybersecurity</p>
+                <div class="meta-info">
+                    <div class="meta-item">
+                        <strong>Role:</strong>
+                        <span>Cyber Defense Analyst / SOC Engineer</span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>Location:</strong>
+                        <span>Pune, India</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Defending Digital Frontiers with Advanced Threat Detection</h2>
+            <p>An application from a security-driven professional committed to protecting enterprise environments through advanced SOC operations, threat detection, and rapid incident response</p>
+            <a href="mailto:india.careers@atos.net" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction -->
+        <section>
+            <div class="letter-content">
+                <p class="salutation">Dear Atos Recruitment Team,</p>
+
+                <p>I am <span class="strong">Shubhankar Chavan</span>, a cybersecurity-focused professional from <span class="strong">MIT-ADT University</span>, writing to express my strong interest in the <span class="strong">Cyber Defense Analyst / SOC Engineer</span> position at Atos. Your organization's commitment to "Become Essential" through digital transformation and advanced cybersecurity solutions resonates with my passion for defending enterprise digital environments. I am excited to contribute my expertise in Managed Detection & Response (MDR), Security Operations Center (SOC) management, SIEM platforms, incident response, and cloud security to strengthen Atos' threat defense capabilities and protect your clients' critical digital assets.</p>
+
+                <p>Atos' position as a global leader in cybersecurity services, coupled with your focus on threat detection, investigation, and response, demands exceptional defensive professionals. Your commitment to protecting diverse industries—from financial services to healthcare and critical infrastructure—requires a security mindset dedicated to proactive threat identification and rapid containment. I am eager to be part of a team that makes security essential to enterprise success.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Why Atos -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Why Atos?</h3>
+            </div>
+            <div class="letter-content">
+                <p>Atos' comprehensive threat detection, investigation, and response services position you at the forefront of the evolving threat landscape. Your global SOC operations and client-facing cybersecurity solutions require security professionals with deep technical expertise and rapid decision-making capabilities. I am drawn to Atos because:</p>
+                <ul>
+                    <li><strong>Advanced Threat Detection Expertise:</strong> Your Managed Detection & Response services demand deep knowledge of attack patterns, adversary behaviors, and detection methodologies—areas where I'm passionate about continuous learning and excellence.</li>
+                    <li><strong>24/7 SOC Operations:</strong> Operating a global Security Operations Center requires professionals who thrive under pressure, excel at triage and escalation, and contribute to continuous security improvements.</li>
+                    <li><strong>Multi-Domain Security Scope:</strong> Protecting clients across banking, healthcare, manufacturing, and critical infrastructure exposes me to diverse security challenges and fosters comprehensive defensive thinking.</li>
+                    <li><strong>Incident Response Excellence:</strong> Your focus on investigation and response means mastering forensics, threat intelligence, and coordinated incident management at enterprise scale.</li>
+                    <li><strong>Cloud Security Imperative:</strong> As organizations migrate to hybrid and multi-cloud environments, your cloud security expertise prepares me for the future of enterprise defense.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Core Competencies -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>My Core Competencies</h3>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🔍</div>
+                    <h4>Managed Detection & Response</h4>
+                    <p>24/7 threat hunting, continuous monitoring, proactive threat identification, and managed defense services for enterprise environments and critical systems.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🏢</div>
+                    <h4>SOC Engineering</h4>
+                    <p>Security Operations Center design, implementation, and optimization. Alert tuning, detection engineering, workflow automation, and SOC tool ecosystem management.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h4>SIEM & Log Analysis</h4>
+                    <p>Security Information and Event Management platforms, log centralization, correlation rules, advanced analytics, and security event investigation and hunting.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🚨</div>
+                    <h4>Incident Response</h4>
+                    <p>Rapid threat containment, forensic investigation, root cause analysis, evidence preservation, incident triage, and coordinated response to security breaches.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">☁️</div>
+                    <h4>Cloud Security</h4>
+                    <p>AWS, Azure, and GCP security monitoring, cloud-native threat detection, misconfigurations identification, and cloud workload protection strategies.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔐</div>
+                    <h4>Threat Intelligence</h4>
+                    <p>Adversary tactics and techniques (MITRE ATT&CK), indicator of compromise analysis, threat landscape awareness, and security event contextualization.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Commitment -->
+        <section>
+            <div class="commitment-box">
+                <h4>My Commitment to Atos</h4>
+                <p>I am committed to <span class="commitment-accent">providing proactive, vigilant threat defense that keeps Atos' clients ahead of emerging cyber threats</span>. I bring technical expertise in detection engineering and incident response combined with a dedication to continuous improvement and knowledge sharing. Together, we can ensure Atos remains the trusted partner for comprehensive security defense and rapid threat response.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Contact Information -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Get In Touch</h3>
+            </div>
+            <div class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <a href="mailto:shubhankarchavan01@gmail.com">shubhankarchavan01@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Phone</div>
+                            <a href="tel:+919657526862">+91-9657526862</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-info">
+                            <div class="contact-label">LinkedIn</div>
+                            <a href="https://www.linkedin.com/in/shubhankarchavan/" target="_blank">shubhankarchavan</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💻</div>
+                        <div class="contact-info">
+                            <div class="contact-label">GitHub</div>
+                            <a href="https://github.com/shubhankargithub" target="_blank">shubhankargithub</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Portfolio</div>
+                            <a href="https://shubhankargithub.github.io/SHUBHANKAR/" target="_blank">View My Work</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">👤</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Google Profile</div>
+                            <a href="http://g.co/kgs/Z9ug8w" target="_blank">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #E5E5E5; text-align: center;">
+                    <p style="color: var(--text-dark); font-size: 0.94rem; margin-bottom: 0.8rem; font-weight: 600;">
+                        <strong style="color: var(--atos-blue);">Official HR Email:</strong>
+                    </p>
+                    <a href="mailto:india.careers@atos.net" style="color: var(--atos-blue); text-decoration: none; font-weight: 700; font-size: 0.98rem;">india.careers@atos.net</a>
+                    <p style="color: var(--text-light); font-size: 0.82rem; margin-top: 1rem;">
+                        <a href="https://in.linkedin.com/jobs/atos-pune-jobs" target="_blank" style="color: var(--atos-blue); text-decoration: none;">View Atos Cybersecurity Job Opportunities</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Statement -->
+        <section class="closing-statement">
+            <p class="closing-text">
+                Wishing <span class="company-name">Atos</span> <span class="domain">continued success and leadership in advanced cybersecurity, threat detection, and enterprise digital defense.</span>
+            </p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Shubhankar Chavan</strong> | MIT-ADT University | Cybersecurity Professional</p>
+        <p>This application reflects genuine passion for cybersecurity and commitment to Atos' mission of defending digital transformation.</p>
+        <p style="margin-top: 1.5rem; opacity: 0.7;">© 2025. Professional Application Document.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(25px)';
+            el.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
